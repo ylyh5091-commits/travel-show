@@ -6,7 +6,7 @@
   <title>우리 가족 여행 노트 · 맛보기</title>
 <meta name="description" content="도장 7개 모으면 비행기가 제주에 도착해요! 엄마 코스, 아이 코스로 눌러 보는 맛보기">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://ylyh5091-commits.github.io/travel-show/">
+<meta property="og:site_name" content="우리 가족 여행 노트">
 <meta property="og:title" content="✈️ 우리 가족 여행 노트, 같이 떠나요!">
 <meta property="og:description" content="도장 7개 모으면 비행기가 제주에 도착해요 🏝️ 투표, 빙고, 뽑기, 이야기책까지 눌러 보세요">
 <meta property="og:image" content="https://ylyh5091-commits.github.io/travel-show/share.png">
@@ -19,7 +19,7 @@
   <link rel="manifest" href="app.webmanifest">
   <link rel="icon" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Em5gMf5dPvQAkR8d0HzvrBXKzQ8yqnlVOauJs8UcRgg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com; connect-src 'self' data: blob: https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-QhgnIbnYs0dM8gu3n7MDwp9Z6CHm4FPVTyTcegcdUHw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com; connect-src 'self' data: blob: https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 /* A travel journal: sand paper, deep-sea ink, terracotta stamps, a boarding pass on top. */
@@ -708,6 +708,34 @@ blockquote { margin: 16px 0; padding: 4px 0 4px 16px; border-left: 3px solid var
 @keyframes thump { 0% { transform: scale(1.8) rotate(-30deg); opacity: 0; } 70% { transform: scale(0.9) rotate(-10deg); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .flight .plane, .trail .done .stamp { animation: none; transition: none; } }
 @media (prefers-color-scheme: dark) { .course, .trail a, .trail .done a { background: var(--bg); } }
+#hello { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: linear-gradient(180deg, #2f5d73 0%, #7aa6b8 40%, #f6c89a 70%, #fbe3c4 100%); color: #fff; text-align: center; overflow: auto; animation: h-in 0.5s ease-out; }
+#hello.bye { opacity: 0; transform: scale(1.04); transition: 0.45s; }
+#hello .h-sky { position: relative; height: 34vh; min-height: 170px; flex: none; }
+.h-sun { position: absolute; left: 50%; bottom: -40px; width: 150px; height: 150px; margin-left: -75px; border-radius: 50%; background: radial-gradient(circle, #ffe7a8 0%, #ffb877 70%, rgba(255, 184, 119, 0) 72%); animation: h-rise 1.6s ease-out both; }
+.h-cloud { position: absolute; font-size: 2.6rem; opacity: 0.85; animation: h-drift 14s linear infinite; }
+.h-cloud.c1 { top: 18%; left: -15%; } .h-cloud.c2 { top: 45%; left: -30%; font-size: 1.8rem; animation-duration: 20s; animation-delay: -6s; }
+.h-plane { position: absolute; top: 30%; left: -60px; font-size: 3rem; animation: h-fly 2.8s 0.4s cubic-bezier(0.4, 0.1, 0.3, 1) forwards; }
+.h-isle { position: absolute; right: 8%; top: 14%; font-size: 3.2rem; animation: h-pop 0.6s 2.9s both; }
+.h-body { padding: 8px 20px 32px; }
+.h-kick { margin: 0; font-weight: 700; opacity: 0.9; }
+#hello h1 { margin: 4px 0 18px; font-size: 2.6rem; letter-spacing: 2px; text-shadow: 0 3px 12px rgba(0, 0, 0, 0.2); }
+.h-fam { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.h-m { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #5b3a2a; font-weight: 800; animation: h-hop 0.55s calc(0.9s + var(--i) * 0.18s) both; }
+.h-m .face { width: 58px; height: 58px; border-radius: 50%; background: #fff; border: 4px solid #ffd27a; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.12); display: grid; place-items: center; }
+.h-m .face svg { width: 46px; height: 46px; }
+.h-m.pet .face { width: 48px; height: 48px; }
+.h-m.pet .face svg { width: 36px; height: 36px; }
+.h-line { color: #5b3a2a; font-weight: 700; line-height: 1.5; margin: 0 0 18px; }
+.h-go { padding: 15px 34px; border: 0; border-radius: 999px; background: #ff7a9c; color: #fff; font-size: 1.25rem; font-weight: 900; box-shadow: 0 6px 0 #d9567a; animation: h-pop 0.5s 2s both, h-beat 1.6s 2.6s ease-in-out infinite; cursor: pointer; }
+.h-go:active { transform: translateY(4px); box-shadow: 0 2px 0 #d9567a; }
+@keyframes h-in { from { opacity: 0; } }
+@keyframes h-rise { from { transform: translateY(70px); } }
+@keyframes h-drift { to { transform: translateX(140vw); } }
+@keyframes h-fly { 0% { left: -60px; transform: translateY(40px) rotate(10deg); } 100% { left: calc(92% - 6rem); transform: translateY(0) rotate(-8deg); } }
+@keyframes h-pop { from { transform: scale(0); opacity: 0; } 70% { transform: scale(1.15); } }
+@keyframes h-hop { from { transform: translateY(50px) scale(0.4); opacity: 0; } 60% { transform: translateY(-14px) scale(1.08); opacity: 1; } }
+@keyframes h-beat { 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { #hello, #hello * { animation: none !important; } .h-plane { left: calc(92% - 6rem); } }
 body.demo::after { content: '맛보기 · 지어낸 기록'; position: fixed; right: 10px; bottom: 10px; z-index: 40; padding: 4px 10px; border-radius: 999px; background: rgba(30, 74, 95, 0.85); color: #fff; font-size: 0.75rem; font-weight: 700; pointer-events: none; }
 @media (prefers-color-scheme: dark) { .demo-card { background: var(--paper); } .demo-btn { background: var(--bg); } }
 
@@ -2398,7 +2426,7 @@ function render(keep) {
   if (ui.jump) { document.getElementById(ui.jump)?.scrollIntoView({ block: 'start' }); ui.jump = ''; }
   else if (keep) scrollTo(0, y);
   if (!t && id && parts().a !== 'kid') location.hash = '#/';
-  if (S.DEMO) demoStamp(t, tab);
+  if (S.DEMO) { demoStamp(t, tab); if (!t && parts().a !== 'kid') demoHello(); }
 }
 addEventListener('hashchange', () => { render(); if (!ui.jump) scrollTo(0, 0); });
 
@@ -2645,6 +2673,29 @@ function demoStamp(t, tab) {
   setTimeout(() => done.length === ms.length
     ? cheer('🎉 탐험 완주! 진짜 우리 여행도 이렇게 다 같이 만들어요')
     : toast(`${fresh.icon} '${fresh.name}' 도장 쾅! (${done.length}/${ms.length})`), 350);
+}
+/** The opening scene of the try-it copy: sunset, the family popping up one by one, a plane on its way. Once per visit. */
+function demoHello() {
+  if (sessionStorage.getItem('family-trip-demo-hello') || document.getElementById('hello')) return;
+  const spring = S.all().find((t) => t.place === '제주');
+  if (!spring) return;
+  sessionStorage.setItem('family-trip-demo-hello', '1');
+  const el = document.createElement('div');
+  el.id = 'hello';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-label', '맛보기 시작');
+  el.innerHTML = `<div class="h-sky"><span class="h-sun"></span><span class="h-cloud c1">☁️</span><span class="h-cloud c2">☁️</span><span class="h-plane">✈️</span><span class="h-isle">🏝️</span></div>
+    <div class="h-body">
+      <p class="h-kick">우리 가족 여행 노트 · 맛보기</p>
+      <h1>같이 떠나요!</h1>
+      <div class="h-fam">${spring.members.map((m, i) => `<span class="h-m ${m.kind === 'pet' ? 'pet' : ''}" style="--i:${i}">${U.face(m)}<b>${esc(m.name)}</b></span>`).join('')}</div>
+      <p class="h-line">엄마는 엄마 코스, 아이들은 아이 코스.<br>도장 7개를 모으면 비행기가 제주에 도착해요!</p>
+      <button class="h-go" data-hello>탐험 시작 ✈️</button>
+    </div>`;
+  document.body.append(el);
+  const go = () => { el.classList.add('bye'); setTimeout(() => el.remove(), 450); document.querySelector('.demo-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  el.querySelector('[data-hello]').addEventListener('click', go);
+  el.querySelector('[data-hello]').focus();
 }
 function demoCard(trips) {
   const spring = trips.find((t) => t.place === '제주');
@@ -3285,7 +3336,7 @@ const act = {
   async demoReset() {
     if (!confirm('맛보기를 처음 모습으로 되돌릴까요? 여기서 넣은 기록과 사진이 지워져요.')) return false;
     await S.wipe();
-    localStorage.removeItem(TRIED); localStorage.removeItem(SEEN);
+    localStorage.removeItem(TRIED); localStorage.removeItem(SEEN); sessionStorage.removeItem('family-trip-demo-hello');
     location.hash = '#/';
     location.reload();
     return false;
