@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="우리 가족 여행 노트">
 <meta property="og:title" content="✈️ 우리 가족 여행 노트, 같이 떠나요!">
-<meta property="og:description" content="도장 7개 모으면 비행기가 제주에 도착해요 🏝️ 투표, 빙고, 뽑기, 이야기책까지 눌러 보세요">
+<meta property="og:description" content="하율·재율 탐험대 출동! 제주 빙고, 오늘의 뽑기, 스티커가 기다려요 🏝️ 엄마 코스도 함께">
 <meta property="og:image" content="https://ylyh5091-commits.github.io/travel-show/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
   <link rel="manifest" href="app.webmanifest">
   <link rel="icon" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-QhgnIbnYs0dM8gu3n7MDwp9Z6CHm4FPVTyTcegcdUHw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com; connect-src 'self' data: blob: https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-SdlD/LJPwRsS04tjvavWtrAKUiW22q2KhDOOgZuLcIs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com; connect-src 'self' data: blob: https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 /* A travel journal: sand paper, deep-sea ink, terracotta stamps, a boarding pass on top. */
@@ -708,15 +708,15 @@ blockquote { margin: 16px 0; padding: 4px 0 4px 16px; border-left: 3px solid var
 @keyframes thump { 0% { transform: scale(1.8) rotate(-30deg); opacity: 0; } 70% { transform: scale(0.9) rotate(-10deg); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .flight .plane, .trail .done .stamp { animation: none; transition: none; } }
 @media (prefers-color-scheme: dark) { .course, .trail a, .trail .done a { background: var(--bg); } }
-#hello { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: linear-gradient(180deg, #2f5d73 0%, #7aa6b8 40%, #f6c89a 70%, #fbe3c4 100%); color: #fff; text-align: center; overflow: auto; animation: h-in 0.5s ease-out; }
+#hello { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: linear-gradient(180deg, #2f5d73 0%, #7aa6b8 40%, #f6c89a 70%, #fbe3c4 100%); color: #fff; text-align: center; overflow: auto; }
 #hello.bye { opacity: 0; transform: scale(1.04); transition: 0.45s; }
 #hello .h-sky { position: relative; height: 34vh; min-height: 170px; flex: none; }
-.h-sun { position: absolute; left: 50%; bottom: -40px; width: 150px; height: 150px; margin-left: -75px; border-radius: 50%; background: radial-gradient(circle, #ffe7a8 0%, #ffb877 70%, rgba(255, 184, 119, 0) 72%); animation: h-rise 1.6s ease-out both; }
+.h-sun { position: absolute; left: 50%; bottom: 6px; width: 120px; height: 120px; margin-left: -60px; border-radius: 50%; background: radial-gradient(circle, #ffe7a8 0%, #ffb877 70%, rgba(255, 184, 119, 0) 72%); animation: h-rise 1.6s ease-out both; }
 .h-cloud { position: absolute; font-size: 2.6rem; opacity: 0.85; animation: h-drift 14s linear infinite; }
 .h-cloud.c1 { top: 18%; left: -15%; } .h-cloud.c2 { top: 45%; left: -30%; font-size: 1.8rem; animation-duration: 20s; animation-delay: -6s; }
 .h-plane { position: absolute; top: 30%; left: -60px; font-size: 3rem; animation: h-fly 2.8s 0.4s cubic-bezier(0.4, 0.1, 0.3, 1) forwards; }
 .h-isle { position: absolute; right: 8%; top: 14%; font-size: 3.2rem; animation: h-pop 0.6s 2.9s both; }
-.h-body { padding: 8px 20px 32px; }
+.h-body { position: relative; padding: 8px 20px 32px; }
 .h-kick { margin: 0; font-weight: 700; opacity: 0.9; }
 #hello h1 { margin: 4px 0 18px; font-size: 2.6rem; letter-spacing: 2px; text-shadow: 0 3px 12px rgba(0, 0, 0, 0.2); }
 .h-fam { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
@@ -728,7 +728,13 @@ blockquote { margin: 16px 0; padding: 4px 0 4px 16px; border-left: 3px solid var
 .h-line { color: #5b3a2a; font-weight: 700; line-height: 1.5; margin: 0 0 18px; }
 .h-go { padding: 15px 34px; border: 0; border-radius: 999px; background: #ff7a9c; color: #fff; font-size: 1.25rem; font-weight: 900; box-shadow: 0 6px 0 #d9567a; animation: h-pop 0.5s 2s both, h-beat 1.6s 2.6s ease-in-out infinite; cursor: pointer; }
 .h-go:active { transform: translateY(4px); box-shadow: 0 2px 0 #d9567a; }
-@keyframes h-in { from { opacity: 0; } }
+.h-go.kid { display: block; margin: 0 auto 12px; background: #2fa8e0; box-shadow: 0 6px 0 #1d7fae; font-size: 1.35rem; }
+.h-go.soft { padding: 11px 26px; font-size: 1rem; background: #fff; color: #d9567a; box-shadow: 0 4px 0 #f3b5c6; animation: h-pop 0.5s 2.2s both; }
+.h-treats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 380px; margin: 0 auto 18px; }
+.h-treats span { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; border-radius: 16px; background: rgba(255, 255, 255, 0.85); color: #5b3a2a; font-size: 0.78rem; font-weight: 800; animation: h-pop 0.45s calc(1.7s + var(--i) * 0.15s) both; }
+.h-treats i { font-style: normal; font-size: 1.7rem; animation: h-wiggle 2.2s calc(2.6s + var(--i) * 0.3s) ease-in-out infinite; }
+.h-small { margin: 14px 0 0; color: #5b3a2a; font-size: 0.85rem; font-weight: 700; }
+@keyframes h-wiggle { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-14deg) scale(1.15); } 92% { transform: rotate(12deg) scale(1.15); } }
 @keyframes h-rise { from { transform: translateY(70px); } }
 @keyframes h-drift { to { transform: translateX(140vw); } }
 @keyframes h-fly { 0% { left: -60px; transform: translateY(40px) rotate(10deg); } 100% { left: calc(92% - 6rem); transform: translateY(0) rotate(-8deg); } }
@@ -2680,6 +2686,7 @@ function demoHello() {
   const spring = S.all().find((t) => t.place === '제주');
   if (!spring) return;
   sessionStorage.setItem('family-trip-demo-hello', '1');
+  const kidNames = K.kidsOf(spring).map((m) => m.name).join('·');
   const el = document.createElement('div');
   el.id = 'hello';
   el.setAttribute('role', 'dialog');
@@ -2689,12 +2696,19 @@ function demoHello() {
       <p class="h-kick">우리 가족 여행 노트 · 맛보기</p>
       <h1>같이 떠나요!</h1>
       <div class="h-fam">${spring.members.map((m, i) => `<span class="h-m ${m.kind === 'pet' ? 'pet' : ''}" style="--i:${i}">${U.face(m)}<b>${esc(m.name)}</b></span>`).join('')}</div>
-      <p class="h-line">엄마는 엄마 코스, 아이들은 아이 코스.<br>도장 7개를 모으면 비행기가 제주에 도착해요!</p>
-      <button class="h-go" data-hello>탐험 시작 ✈️</button>
+      <p class="h-line">${kidNames ? `${esc(kidNames)} 탐험대, 제주에서 기다리는 것들!` : '제주에서 기다리는 것들!'}</p>
+      <div class="h-treats">${[['🟩', '제주 빙고'], ['🎰', '오늘의 뽑기'], ['⭐', '스티커 모으기'], ['🎤', '꼬마 기자']].map(([e, n], i) => `<span style="--i:${i}"><i>${e}</i>${n}</span>`).join('')}</div>
+      ${kidNames ? `<button class="h-go kid" data-hello="kid">🧒 ${esc(kidNames)} 탐험 출발!</button>` : ''}
+      <button class="h-go ${kidNames ? 'soft' : ''}" data-hello>👩 엄마랑 같이 둘러보기</button>
+      <p class="h-small">도장 7개를 모으면 비행기가 제주에 도착해요 ✈️🏝️</p>
     </div>`;
   document.body.append(el);
-  const go = () => { el.classList.add('bye'); setTimeout(() => el.remove(), 450); document.querySelector('.demo-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-  el.querySelector('[data-hello]').addEventListener('click', go);
+  const go = (e) => {
+    el.classList.add('bye'); setTimeout(() => el.remove(), 450);
+    if (e.currentTarget.dataset.hello === 'kid') location.hash = '#/kid';
+    else document.querySelector('.demo-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  el.querySelectorAll('[data-hello]').forEach((b) => b.addEventListener('click', go));
   el.querySelector('[data-hello]').focus();
 }
 function demoCard(trips) {
