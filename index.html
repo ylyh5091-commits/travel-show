@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>우리 가족 여행 노트 · 맛보기</title>
-<meta name="description" content="도장 7개 모으면 비행기가 제주에 도착해요! 엄마 코스, 아이 코스로 눌러 보는 맛보기">
+<meta name="description" content="가족 열쇠로 여는 우리 가족 여행 노트 맛보기">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="우리 가족 여행 노트">
 <meta property="og:title" content="✈️ 우리 가족 여행 노트, 같이 떠나요!">
-<meta property="og:description" content="하율·재율 탐험대 출동! 제주 빙고, 오늘의 뽑기, 스티커가 기다려요 🏝️ 엄마 코스도 함께">
+<meta property="og:description" content="도장 7개 모으면 비행기가 제주에 도착해요 🏝️ 빙고, 뽑기, 스티커까지. 가족 열쇠로 열어요">
 <meta property="og:image" content="https://ylyh5091-commits.github.io/travel-show/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
   <link rel="manifest" href="app.webmanifest">
   <link rel="icon" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ljxdoaIGGXdDU+ZrzV5uk8Q+FigHnSpVC+ANvoleS/o='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com; connect-src 'self' data: blob: https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-anEmNfNFyJfheG3ur+123qqstqxgiyd+Br9eX3lgvjo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com; connect-src 'self' data: blob: https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 /* A travel journal: sand paper, deep-sea ink, terracotta stamps, a boarding pass on top. */
@@ -2732,7 +2732,7 @@ function demoCard(trips) {
   </section>`;
 }
 let starter = null;
-(S.DEMO ? Promise.reject() : Promise.resolve({ ok: true, json: () => null })).then((r) => (r.ok ? r.json() : null)).then((s) => {
+(S.DEMO ? Promise.reject() : Promise.resolve({ ok: true, json: () => (null) })).then((r) => (r.ok ? r.json() : null)).then((s) => {
   if (s?.place && /^\d{4}-\d{2}-\d{2}$/.test(s.start) && /^\d{4}-\d{2}-\d{2}$/.test(s.end)) { starter = s; if (!current()) render(true); }
 }).catch(() => { });
 function starterCard(trips) {
