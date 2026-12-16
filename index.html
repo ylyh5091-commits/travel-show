@@ -19,7 +19,7 @@
   <link rel="manifest" href="app.webmanifest">
   <link rel="icon" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-DAYkloL57Hnyxj0uhL7WYgR7fxaei14wtrXWY2TyJoU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com; connect-src 'self' data: blob: https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-e2cMx2XXrsJJNxAtpozvfeuOEJnrF6CcyyyaGDstqs8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com; connect-src 'self' data: blob: https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 /* A travel journal: sand paper, deep-sea ink, terracotta stamps, a boarding pass on top. */
@@ -684,6 +684,9 @@ blockquote { margin: 16px 0; padding: 4px 0 4px 16px; border-left: 3px solid var
 .demo-btn.mom { border-color: #ffb3c7; box-shadow: 0 4px 0 #ffb3c7; }
 .demo-btn.kid { border-color: #9fd3f2; box-shadow: 0 4px 0 #9fd3f2; }
 .demo-btn.book { border-color: #ffd27a; box-shadow: 0 4px 0 #ffd27a; }
+/* iPhone zooms the page into any box with text under 16px; keep them at 16px on touch screens */
+@media (pointer: coarse) { input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { font-size: max(16px, 1em); } }
+#hello .h-names { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; z-index: 2; padding: 6px 12px; font-size: 0.85rem; border: 2px dashed rgba(255, 255, 255, 0.8); border-radius: 999px; background: rgba(255, 255, 255, 0.25); color: #3a2210; font: inherit; font-weight: 700; cursor: pointer; }
 .ex-card { display: flex; gap: 14px; align-items: center; background: linear-gradient(135deg, #fff6d8, #ffe3ec); border: 3px solid #ffd27a; }
 .ex-face { position: relative; flex: none; }
 .ex-face .face { width: 68px; height: 68px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08); }
@@ -2765,7 +2768,7 @@ function demoHello() {
   el.id = 'hello';
   el.setAttribute('role', 'dialog');
   el.setAttribute('aria-label', '맛보기 시작');
-  el.innerHTML = `<div class="h-sky"><span class="h-sun"></span><span class="h-cloud c1">☁️</span><span class="h-cloud c2">☁️</span><span class="h-plane">✈️</span><span class="h-isle">🏝️</span></div>
+  el.innerHTML = `<button class="h-names" data-hello="names">✏️ 우리 이름 넣기</button><div class="h-sky"><span class="h-sun"></span><span class="h-cloud c1">☁️</span><span class="h-cloud c2">☁️</span><span class="h-plane">✈️</span><span class="h-isle">🏝️</span></div>
     <div class="h-body">
       <p class="h-kick">우리 가족 여행 노트 · 맛보기</p>
       <h1>같이 떠나요!</h1>
@@ -2779,11 +2782,15 @@ function demoHello() {
   document.body.append(el);
   const go = (e) => {
     el.classList.add('bye'); setTimeout(() => el.remove(), 450);
-    if (e.currentTarget.dataset.hello === 'kid') location.hash = '#/kid';
-    else document.querySelector('.demo-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const to = e.currentTarget.dataset.hello;
+    if (to === 'kid') location.hash = '#/kid';
+    else if (to === 'names') {
+      const box = document.querySelector('.df-names');
+      if (box) { box.open = true; box.scrollIntoView({ block: 'center' }); }
+    } else document.querySelector('.demo-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   el.querySelectorAll('[data-hello]').forEach((b) => b.addEventListener('click', go));
-  el.querySelector('[data-hello]').focus();
+  el.querySelector('.h-go').focus();
 }
 // Each 띠 gets a trip job: tapping a face tells it (just for fun, on the try-it copy)
 const TRIP_ROLES = K.TRIP_ROLES;
@@ -3890,7 +3897,12 @@ if (S.DEMO && S.all().length && DEMO_SEEN_V !== DEMO_V) {
   S.wipe().then(() => { sessionStorage.removeItem('family-trip-demo-hello'); location.reload(); });
 } else if (S.DEMO && !S.all().length) { localStorage.setItem('family-trip-demo-version', DEMO_V); startDemo(); }
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('worker.js').catch(() => { });
+  navigator.serviceWorker.register('worker.js').then((r) => r.update()).catch(() => { });
+  // When a newer version takes over (phones that opened an older one), show it straight away, once
+  const hadOne = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadOne && !sessionStorage.getItem('family-trip-renewed')) { sessionStorage.setItem('family-trip-renewed', '1'); sessionStorage.removeItem('family-trip-demo-hello'); location.reload(); }
+  });
   navigator.serviceWorker.addEventListener('message', (e) => { if (e.data?.go) location.hash = e.data.go; });
 }
 refreshForecasts();

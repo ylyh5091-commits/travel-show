@@ -12,7 +12,8 @@ self.addEventListener('fetch', (e) => {
   e.respondWith((async () => {
     const kept = await caches.open(KEPT);
     try {
-      const answer = await fetch(e.request);
+      // ask the server every time (phones otherwise keep a page up to 10 minutes, iPhones longer)
+      const answer = await fetch(e.request.mode === 'navigate' ? e.request.url : e.request, { cache: 'no-cache' });
       if (answer.ok) await kept.put(e.request, answer.clone());
       return answer;
     } catch {
