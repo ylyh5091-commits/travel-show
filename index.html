@@ -19,7 +19,7 @@
   <link rel="manifest" href="app.webmanifest">
   <link rel="icon" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-anEmNfNFyJfheG3ur+123qqstqxgiyd+Br9eX3lgvjo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com; connect-src 'self' data: blob: https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-RruC6dijzol+4Ha346hcQvSicGVAU2ppr++AZ3463lI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com; connect-src 'self' data: blob: https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 /* A travel journal: sand paper, deep-sea ink, terracotta stamps, a boarding pass on top. */
@@ -2287,7 +2287,7 @@ async function paint(S, kind) {
 
 async function makeSample(S) {
   // ---- coming up: our family, spring ----
-  const j = S.newTrip({ title: '(예시) 우리 가족 봄 제주', place: '제주', start: '2027-03-26', end: '2027-03-29', members: '윤희, 난이, 하율(아이), 재율(아이), 준이(반려동물)' });
+  const j = S.newTrip({ title: '(예시) 우리 가족 봄 제주', place: '제주', start: '2027-03-26', end: '2027-03-29', members: '아빠, 엄마, 딸(아이), 아들(아이), 준이(반려동물)' });
   j.sample = true;
   const [ja, jm, jj, ma] = j.members;
   j.pet = true;
@@ -2308,10 +2308,10 @@ async function makeSample(S) {
   );
   j.budget = { total: 2400000, stay: 700000, food: 600000, see: 200000, move: 300000, etc: 100000 };
   j.spend.push({ id: S.uid(), cat: 'move', what: '비행기 (네 식구)', amount: 520000, payer: ja.id });
-  j.plan.push({ id: S.uid(), date: '2027-03-27', order: 1, time: '06:00', kind: 'see', name: '성산일출봉', memo: '재율이는 아빠 손 꼭 잡고', price: 5000, lat: 33.4581, lng: 126.9425, done: false, doneAt: '' });
+  j.plan.push({ id: S.uid(), date: '2027-03-27', order: 1, time: '06:00', kind: 'see', name: '성산일출봉', memo: '아들은 아빠 손 꼭 잡고', price: 5000, lat: 33.4581, lng: 126.9425, done: false, doneAt: '' });
 
   // ---- taken: winter sea with grandmother ----
-  const t = S.newTrip({ title: '(예시) 할머니와 겨울 바다', place: '강릉', start: '2025-12-13', end: '2025-12-15', members: '윤희, 난이, 하율(아이), 재율(아이), 할머니(어르신)' });
+  const t = S.newTrip({ title: '(예시) 할머니와 겨울 바다', place: '강릉', start: '2025-12-13', end: '2025-12-15', members: '아빠, 엄마, 딸(아이), 아들(아이), 할머니(어르신)' });
   t.sample = true;
   const [dad, mom, ha, son, gm] = t.members;
   const D = ['2025-12-13', '2025-12-14', '2025-12-15'];
@@ -2329,7 +2329,7 @@ async function makeSample(S) {
   const [p1, p2, p3, p4, p5, p6] = [await ph('palace'), await ph('cafe'), await ph('tofu'), await ph('sunrise'), await ph('harbor'), await ph('beach')];
   t.photoInfo = { [p1]: { lat: 37.7792, lng: 128.8790 }, [p4]: { lat: 37.6910, lng: 129.0335 }, [p6]: { lat: 37.8060, lng: 128.9090 } };
   t.days[D[0]] = { weather: 'snow', line: '할머니가 오죽헌 눈 쌓인 마당을 끝까지 걸으셨다. 다들 손이 꽁꽁.', photos: [p1, p2, p3], words: { [ha.id]: '눈 오는 바다 처음 봤어', [gm.id]: '오래 살고 볼 일이다', [mom.id]: '카페 창가 자리 성공' }, funny: '할머니, 순두부가 구름 맛이에요', funnyBy: ha.id, missions: {} };
-  t.days[D[1]] = { weather: 'sun', line: '구름 사이로 해가 바다에서 쑥 올라왔다. 하율이는 소원을 세 개나, 재율이는 두 개 빌었다.', photos: [p4, p5, p6], words: { [dad.id]: '회는 역시 항구에서', [ha.id]: '해님이 계란 노른자 같아', [gm.id]: '손주들이랑 해 본 게 제일 좋다', [son.id]: '바다가 해를 낳았어' }, funny: '아빠 코가 바다보다 빨개', funnyBy: ha.id, missions: {} };
+  t.days[D[1]] = { weather: 'sun', line: '구름 사이로 해가 바다에서 쑥 올라왔다. 딸은 소원을 세 개나, 아들은 두 개 빌었다.', photos: [p4, p5, p6], words: { [dad.id]: '회는 역시 항구에서', [ha.id]: '해님이 계란 노른자 같아', [gm.id]: '손주들이랑 해 본 게 제일 좋다', [son.id]: '바다가 해를 낳았어' }, funny: '아빠 코가 바다보다 빨개', funnyBy: ha.id, missions: {} };
   t.days[D[2]] = { weather: 'cloud', line: '돌아오는 길, 차 안에서 모두 잠들었다.', photos: [], words: { [mom.id]: '다음엔 여름에 또 오자' }, funny: '', funnyBy: '', missions: {} };
   t.days[D[0]].thanks = [{ id: S.uid(), from: ha.id, to: gm.id, text: '눈길 끝까지 같이 걸어 줘서 고마워요' }, { id: S.uid(), from: mom.id, to: dad.id, text: '눈 오는데 운전 내내 고마워' }];
   t.days[D[1]].thanks = [{ id: S.uid(), from: gm.id, to: ha.id, text: '추울 때 손 꼭 잡아 줘서 고맙다' }, { id: S.uid(), from: dad.id, to: mom.id, text: '새벽에 모두 깨워 줘서 해돋이 봤어' }];
@@ -2347,7 +2347,7 @@ async function makeSample(S) {
     { id: S.uid(), who: son.id, text: '눈사람 만들기', done: false },
   );
   t.letters.push(
-    { id: S.uid(), from: mom.id, to: 'all', openOn: '2026-12-15', text: '1년 뒤의 우리에게.\n할머니가 바다 앞에서 웃던 얼굴, 하율이랑 재율이 볼이 빨갛던 것, 다 기억하자.\n올해도 다 같이 건강하게.', read: false },
+    { id: S.uid(), from: mom.id, to: 'all', openOn: '2026-12-15', text: '1년 뒤의 우리에게.\n할머니가 바다 앞에서 웃던 얼굴, 딸이랑 아들 볼이 빨갛던 것, 다 기억하자.\n올해도 다 같이 건강하게.', read: false },
     { id: S.uid(), from: ha.id, to: gm.id, openOn: '2027-12-15', text: '할머니 사랑해요. 내년에도 같이 가요.', read: false },
   );
   S.save();
@@ -2632,7 +2632,7 @@ function homeView() {
 }
 /** A trip written down for this computer in first.json, offered once until it is made or dismissed. */
 // ---------- 맛보기 (the try-it copy for showing the family) ----------
-const DEMO_FACES = { 윤희: 'z-snake', 난이: 'z-pig', 하율: 'z-rooster', 재율: 'z-tiger', 준이: 'z-dog', 할머니: 'z-ox' };
+const DEMO_FACES = { 아빠: 'z-snake', 엄마: 'z-pig', 딸: 'z-rooster', 아들: 'z-tiger', 준이: 'z-dog', 할머니: 'z-ox' };
 /** First visit: one made-up family, cute faces, and a little already done so every screen has something. */
 async function startDemo() {
   app.innerHTML = '<p style="padding:40px;text-align:center">맛보기를 준비하는 중이에요...</p>';
@@ -2697,9 +2697,9 @@ function demoHello() {
       <p class="h-kick">우리 가족 여행 노트 · 맛보기</p>
       <h1>같이 떠나요!</h1>
       <div class="h-fam">${spring.members.map((m, i) => `<span class="h-m ${m.kind === 'pet' ? 'pet' : ''}" style="--i:${i}">${U.face(m)}<b>${esc(m.name)}</b></span>`).join('')}</div>
-      <p class="h-line">${kidNames ? `${esc(kidNames)} 탐험대, 제주에서 기다리는 것들!` : '제주에서 기다리는 것들!'}</p>
+      <p class="h-line">${kidNames ? '꼬마 탐험대, 제주에서 기다리는 것들!' : '제주에서 기다리는 것들!'}</p>
       <div class="h-treats">${[['🟩', '제주 빙고'], ['🎰', '오늘의 뽑기'], ['⭐', '스티커 모으기'], ['🎤', '꼬마 기자']].map(([e, n], i) => `<span style="--i:${i}"><i>${e}</i>${n}</span>`).join('')}</div>
-      ${kidNames ? `<button class="h-go kid" data-hello="kid">🧒 ${esc(kidNames)} 탐험 출발!</button>` : ''}
+      ${kidNames ? `<button class="h-go kid" data-hello="kid">🧒 꼬마 탐험대 출발!</button>` : ''}
       <button class="h-go ${kidNames ? 'soft' : ''}" data-hello>👩 엄마랑 같이 둘러보기</button>
       <p class="h-small">도장 7개를 모으면 비행기가 제주에 도착해요 ✈️🏝️</p>
     </div>`;
@@ -3770,7 +3770,13 @@ document.addEventListener('change', async (e) => {
 });
 
 render();
-if (S.DEMO && !S.all().length) startDemo();
+// The try-it copy renews an older sample by itself (version 3: 아빠, 엄마, 딸, 아들, 준이)
+const DEMO_V = '3', DEMO_SEEN_V = localStorage.getItem('family-trip-demo-version');
+if (S.DEMO && S.all().length && DEMO_SEEN_V !== DEMO_V) {
+  localStorage.setItem('family-trip-demo-version', DEMO_V);
+  [TRIED, SEEN].forEach((k) => localStorage.removeItem(k));
+  S.wipe().then(() => { sessionStorage.removeItem('family-trip-demo-hello'); location.reload(); });
+} else if (S.DEMO && !S.all().length) { localStorage.setItem('family-trip-demo-version', DEMO_V); startDemo(); }
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('worker.js').catch(() => { });
   navigator.serviceWorker.addEventListener('message', (e) => { if (e.data?.go) location.hash = e.data.go; });
