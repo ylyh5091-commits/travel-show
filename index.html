@@ -19,7 +19,7 @@
   <link rel="manifest" href="app.webmanifest">
   <link rel="icon" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-SdlD/LJPwRsS04tjvavWtrAKUiW22q2KhDOOgZuLcIs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com; connect-src 'self' data: blob: https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ljxdoaIGGXdDU+ZrzV5uk8Q+FigHnSpVC+ANvoleS/o='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com; connect-src 'self' data: blob: https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 /* A travel journal: sand paper, deep-sea ink, terracotta stamps, a boarding pass on top. */
@@ -433,8 +433,8 @@ fieldset.moods label { font-weight: 700; color: var(--sea-2); }
   background: #fffaf0; border: 2.5px dashed #f3c9a0; font-size: 0.78rem; font-weight: 700; line-height: 1.25; color: var(--ink); }
 .bingo .ic { font-size: 2rem; }
 .bingo [aria-pressed="true"] { background: #fff0f4; border: 2.5px solid #ff8fab; }
-.bingo .kstamp { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.6rem; transform: rotate(-14deg); opacity: 0.9; filter: drop-shadow(0 2px 0 #fff); }
-.bingo [aria-pressed="true"] .ic, .bingo [aria-pressed="true"] .tx { opacity: 0.35; }
+.bingo .kstamp { position: absolute; top: -8px; right: -6px; width: 44px; height: 44px; display: grid; place-items: center; font-size: 1.6rem; transform: rotate(-14deg); filter: drop-shadow(0 2px 0 #fff); animation: thump 0.5s ease-out; }
+.bingo [aria-pressed="true"] .tx { font-weight: 800; color: #c2416a; }
 .pop { animation: pop 0.45s cubic-bezier(.3, 1.8, .5, 1); }
 @keyframes pop { 0% { transform: scale(0.7); } 100% { transform: scale(1); } }
 @keyframes wiggle { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
@@ -477,7 +477,7 @@ fieldset.moods label { font-weight: 700; color: var(--sea-2); }
 .head-row .face.zz { width: 34px; height: 34px; margin-left: -4px; }
 .face.zz { padding: 0; overflow: hidden; background: color-mix(in srgb, var(--c) 18%, #fffaf0); }
 .face.zz svg { display: block; width: 112%; height: 112%; margin: -6% 0 0 -6%; }
-.kstamp svg { width: 70%; height: 70%; }
+.kstamp svg { width: 100%; height: 100%; }
 .emo-pick > div button svg { width: 28px; height: 28px; vertical-align: middle; }
 .emo-pick { position: relative; }
 .emo-pick summary { list-style: none; cursor: pointer; }
@@ -2287,7 +2287,7 @@ async function paint(S, kind) {
 
 async function makeSample(S) {
   // ---- coming up: our family, spring ----
-  const j = S.newTrip({ title: '(예시) 우리 가족 봄 제주', place: '제주', start: '2027-03-26', end: '2027-03-29', members: '윤희, 난이, 하율(아이), 재율(아이), 강아지(반려동물)' });
+  const j = S.newTrip({ title: '(예시) 우리 가족 봄 제주', place: '제주', start: '2027-03-26', end: '2027-03-29', members: '윤희, 난이, 하율(아이), 재율(아이), 준이(반려동물)' });
   j.sample = true;
   const [ja, jm, jj, ma] = j.members;
   j.pet = true;
@@ -2632,11 +2632,12 @@ function homeView() {
 }
 /** A trip written down for this computer in first.json, offered once until it is made or dismissed. */
 // ---------- 맛보기 (the try-it copy for showing the family) ----------
-const DEMO_FACES = { 윤희: 'z-snake', 난이: 'z-pig', 하율: 'z-rooster', 재율: 'z-tiger', 강아지: 'z-dog', 할머니: 'z-ox' };
+const DEMO_FACES = { 윤희: 'z-snake', 난이: 'z-pig', 하율: 'z-rooster', 재율: 'z-tiger', 준이: 'z-dog', 할머니: 'z-ox' };
 /** First visit: one made-up family, cute faces, and a little already done so every screen has something. */
 async function startDemo() {
   app.innerHTML = '<p style="padding:40px;text-align:center">맛보기를 준비하는 중이에요...</p>';
-  await makeSample(S);
+  // a phone that cannot store photos must still open: give the sample photos 8 seconds at most
+  await Promise.race([makeSample(S).catch(() => { }), new Promise((r) => setTimeout(r, 8000))]);
   S.all().forEach((t) => t.members.forEach((m) => { m.emo = DEMO_FACES[m.name] || m.emo; }));
   const spring = S.all().find((t) => t.place === '제주');
   if (spring) {
